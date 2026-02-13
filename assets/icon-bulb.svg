@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Hint">
+  <path d="M32 10C23.163 10 16 17.163 16 26C16 31.622 18.885 36.568 23.25 39.435C25.466 40.892 27 43.276 27 45.928V47H37V45.928C37 43.276 38.534 40.892 40.75 39.435C45.115 36.568 48 31.622 48 26C48 17.163 40.837 10 32 10Z" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 51H37" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M28.5 56H35.5" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 4V1" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48.97 15.03L51.09 12.91" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M55 32H58" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M49 49L51.12 51.12" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M15.03 15.03L12.91 12.91" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M9 32H6" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M15 49L12.88 51.12" stroke="#EEF2FF" stroke-width="4" stroke-linecap="round"/>
+</svg>

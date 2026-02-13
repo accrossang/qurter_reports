@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarterly Report Builder</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <aside class="panel">
+      <h1>Report Builder</h1>
+      <p class="panel-subtitle">Введите данные и скачайте 3 готовые картинки.</p>
+
+      <form id="report-form" class="form-grid">
+        <section class="form-section">
+          <h2>Общее</h2>
+          <label>Инициалы бренда<input name="brand" type="text" maxlength="3" /></label>
+          <label>Период (чип)<input name="period" type="text" /></label>
+          <label>Заголовок обложки<textarea name="coverTitle" rows="2"></textarea></label>
+          <label>Описание обложки<textarea name="coverDescription" rows="4"></textarea></label>
+        </section>
+
+        <section class="form-section">
+          <h2>Ключевые показатели</h2>
+          <label>Заголовок секции<input name="kpiTitle" type="text" /></label>
+          <label>Подзаголовок<textarea name="kpiSubtitle" rows="2"></textarea></label>
+          <label>Инсайт<textarea name="kpiInsight" rows="3"></textarea></label>
+        </section>
+
+        <section class="form-section">
+          <h2>Карточки метрик</h2>
+          <div id="metrics-fields" class="stack"></div>
+        </section>
+
+        <section class="form-section">
+          <h2>Лучший аккаунт</h2>
+          <label>Ник<input name="bestHandle" type="text" /></label>
+          <label>Комментарий<textarea name="bestText" rows="3"></textarea></label>
+        </section>
+
+        <section class="form-section">
+          <h2>Аудитория</h2>
+          <label>Заголовок секции<input name="audienceTitle" type="text" /></label>
+          <label>Подзаголовок<textarea name="audienceSubtitle" rows="2"></textarea></label>
+          <label>Инсайт<textarea name="audienceInsight" rows="3"></textarea></label>
+        </section>
+
+        <section class="form-section">
+          <h2>Пол (Q3 vs Q4)</h2>
+          <div class="split-2">
+            <label>Q3 мужчины %<input name="genderQ3M" type="number" min="0" max="100" /></label>
+            <label>Q3 женщины %<input name="genderQ3W" type="number" min="0" max="100" /></label>
+            <label>Q4 мужчины %<input name="genderQ4M" type="number" min="0" max="100" /></label>
+            <label>Q4 женщины %<input name="genderQ4W" type="number" min="0" max="100" /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Возраст (Q3)</h2>
+          <div class="split-2">
+            <label>18-24<input name="q3Age1" type="number" min="0" max="100" /></label>
+            <label>25-34<input name="q3Age2" type="number" min="0" max="100" /></label>
+            <label>35-45<input name="q3Age3" type="number" min="0" max="100" /></label>
+            <label>46-60<input name="q3Age4" type="number" min="0" max="100" /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>Возраст (Q4)</h2>
+          <div class="split-2">
+            <label>18-24<input name="q4Age1" type="number" min="0" max="100" /></label>
+            <label>25-34<input name="q4Age2" type="number" min="0" max="100" /></label>
+            <label>35-45<input name="q4Age3" type="number" min="0" max="100" /></label>
+            <label>46-60<input name="q4Age4" type="number" min="0" max="100" /></label>
+          </div>
+        </section>
+
+        <div class="controls">
+          <button type="submit">Применить данные</button>
+          <button type="button" id="download-all">Скачать 3 PNG</button>
+          <p id="status"></p>
+        </div>
+      </form>
+    </aside>
+
+    <section class="slides-wrap">
+      <article class="story-slide cover-slide" id="slide-cover" data-filename="01-cover.png">
+        <header class="slide-top">
+          <div class="top-left">
+            <span class="logo-badge"><img src="./assets/logo-ld.svg" alt="LD logo" /></span>
+            <span class="period-chip" data-bind="period">Q4 2025</span>
+          </div>
+          <div class="top-right">⋮&nbsp;&nbsp;✕</div>
+        </header>
+        <div class="cover-content">
+          <h2 data-bind="coverTitle">Квартальный отчёт</h2>
+          <p data-bind="coverDescription">Изменения по вашим аккаунтам за квартал, сравнение с релевантными категориями. Основные изменения, рекомендации и инсайты.</p>
+        </div>
+        <div class="pie-decoration" aria-hidden="true"></div>
+      </article>
+
+      <article class="story-slide kpi-slide" id="slide-kpi" data-filename="02-kpi.png">
+        <header class="slide-top">
+          <div class="top-left">
+            <span class="logo-badge"><img src="./assets/logo-ld.svg" alt="LD logo" /></span>
+            <span class="period-chip" data-bind="period">Q4 2025</span>
+          </div>
+          <div class="top-right">⋮&nbsp;&nbsp;✕</div>
+        </header>
+
+        <h2 class="section-title" data-bind="kpiTitle">Ключевые показатели</h2>
+        <p class="section-subtitle" data-bind="kpiSubtitle">Изменения в ключевых показателях своих аккаунтов в Q4, 2025 относительно Q3, 2025</p>
+
+        <section class="insight-card">
+          <span class="insight-icon"><img src="./assets/icon-bulb.svg" alt="Подсказка" /></span>
+          <p id="kpi-insight-text" data-bind="kpiInsight">Отлично! Все аккаунты показывают устойчивый рост. Давайте посмотрим на динамику в разрезе категорий.</p>
+          <button type="button" class="copy-icon" data-copy-target="kpi-insight-text" aria-label="Копировать текст подсказки">
+            <img src="./assets/icon-copy.svg" alt="" />
+          </button>
+        </section>
+
+        <section class="metrics-grid" id="kpi-grid"></section>
+
+        <section class="best-account">
+          <h3>Лучший аккаунт</h3>
+          <div class="account-card">
+            <div class="avatar">
+              <img src="./assets/best-account-avatar.svg" alt="Аватар лучшего аккаунта" />
+            </div>
+            <div class="account-content">
+              <p class="handle" data-bind="bestHandle">@your_brand_official</p>
+              <p class="text" data-bind="bestText">Показал наилучшую динамику среди всех ваших аккаунтов.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <article class="story-slide audience-slide" id="slide-audience" data-filename="03-audience.png">
+        <header class="slide-top">
+          <div class="top-left">
+            <span class="logo-badge"><img src="./assets/logo-ld.svg" alt="LD logo" /></span>
+            <span class="period-chip" data-bind="period">Q4 2025</span>
+          </div>
+          <div class="top-right">⋮&nbsp;&nbsp;✕</div>
+        </header>
+
+        <h2 class="section-title" data-bind="audienceTitle">Аудитория</h2>
+        <p class="section-subtitle" data-bind="audienceSubtitle">Демографический анализ ваших аккаунтов</p>
+
+        <section class="insight-card">
+          <span class="insight-icon"><img src="./assets/icon-bulb.svg" alt="Подсказка" /></span>
+          <p id="audience-insight-text" data-bind="audienceInsight">Доля женской аудитории выросла - нужно адаптировать контент.</p>
+          <button type="button" class="copy-icon" data-copy-target="audience-insight-text" aria-label="Копировать текст подсказки">
+            <img src="./assets/icon-copy.svg" alt="" />
+          </button>
+        </section>
+
+        <section class="bar-block">
+          <div class="block-head">
+            <h3>Разбивка по полу</h3>
+            <div class="legend">
+              <span><i class="dot men"></i>Мужчины</span>
+              <span><i class="dot women"></i>Женщины</span>
+            </div>
+          </div>
+          <div class="gender-bars">
+            <div class="quarter-group">
+              <div class="bar men" id="q3-men"><span></span></div>
+              <div class="bar women" id="q3-women"><span></span></div>
+              <p>Q3</p>
+            </div>
+            <div class="quarter-group">
+              <div class="bar men" id="q4-men"><span></span></div>
+              <div class="bar women" id="q4-women"><span></span></div>
+              <p>Q4</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="donut-block">
+          <div class="block-head">
+            <h3>Разбивка по возрасту</h3>
+            <div class="legend legend-age">
+              <span><i class="dot age1"></i>18-24</span>
+              <span><i class="dot age2"></i>25-34</span>
+              <span><i class="dot age3"></i>35-45</span>
+              <span><i class="dot age4"></i>46-60</span>
+            </div>
+          </div>
+          <div class="donuts">
+            <div class="donut-card">
+              <div class="donut" id="donut-q3"></div>
+              <p class="donut-label">Q3</p>
+            </div>
+            <div class="donut-card">
+              <div class="donut" id="donut-q4"></div>
+              <p class="donut-label">Q4</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <div class="slide-actions">
+        <button type="button" class="download-btn" data-target="slide-cover">Скачать обложку</button>
+        <button type="button" class="download-btn" data-target="slide-kpi">Скачать KPI</button>
+        <button type="button" class="download-btn" data-target="slide-audience">Скачать аудиторию</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

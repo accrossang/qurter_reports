@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" fill="none" role="img" aria-label="Best account avatar">
+  <defs>
+    <linearGradient id="skin" x1="30" y1="22" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D5C7"/>
+      <stop offset="1" stop-color="#D1A48E"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E9E1D6"/>
+      <stop offset="1" stop-color="#BFB4A8"/>
+    </linearGradient>
+    <linearGradient id="insta" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FEDA75"/>
+      <stop offset="0.3" stop-color="#FA7E1E"/>
+      <stop offset="0.55" stop-color="#D62976"/>
+      <stop offset="0.8" stop-color="#962FBF"/>
+      <stop offset="1" stop-color="#4F5BD5"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <circle cx="38" cy="38" r="38"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="38" cy="38" r="38" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <path d="M8 74C16 59 24 54 37 54C50 54 62 61 69 76L8 74Z" fill="#F6F4EE"/>
+    <path d="M39 22C31.7 22 26 27.8 26 34.8C26 40.2 29.3 44.7 34.3 46.5C35.8 47 36.8 48.3 36.8 49.9V52.5H41.3V50C41.3 48.3 42.4 46.9 44 46.4C49.1 44.5 52.5 39.9 52.5 34.3C52.5 27.6 47.1 22 39 22Z" fill="url(#skin)"/>
+    <path d="M27 37.5C28.2 30.8 32.7 26 39.7 24.6C45.8 23.4 50.5 26.1 53.8 31.5C53.4 24.1 48.1 18.5 40.1 18.5C31.3 18.5 25.8 25.3 25.8 33.9C25.8 35.3 26.1 36.7 27 37.5Z" fill="#2A2525"/>
+    <path d="M21 63L29 48L37 55L33 68L21 63Z" fill="#F2EEE6"/>
+    <path d="M36.5 54L50 42.5L63 53L64 75L35 75L36.5 54Z" fill="#F3F0EA"/>
+    <path d="M41 58L47.5 61.5L43.5 67.5L37.5 63.5L41 58Z" fill="#B31D2A"/>
+    <path d="M43.5 67.5L50.8 62.4L53.7 69.8L46.2 73.5L43.5 67.5Z" fill="#D02131"/>
+  </g>
+
+  <g transform="translate(46 46)">
+    <circle cx="19" cy="19" r="18" fill="url(#insta)" stroke="white" stroke-width="2"/>
+    <rect x="10" y="10" width="18" height="18" rx="5" stroke="white" stroke-width="2.2"/>
+    <circle cx="19" cy="19" r="4.6" stroke="white" stroke-width="2.2"/>
+    <circle cx="25" cy="13" r="1.6" fill="white"/>
+  </g>
+</svg>
